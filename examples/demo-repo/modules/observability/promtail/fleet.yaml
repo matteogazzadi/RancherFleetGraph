@@ -1,0 +1,7 @@
+defaultNamespace: monitoring
+helm:
+  chart: promtail
+  repo: https://charts.example.org
+  version: 1.x
+dependsOn:
+  - name: platform-gitops-modules-observability-loki

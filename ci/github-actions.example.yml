@@ -1,0 +1,34 @@
+# Copy into the repository that holds your fleet.yaml files as .github/workflows/fleet-graph.yml
+name: fleet-graph
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive          # needed so submodule bundles are scanned
+          # token: ${{ secrets.SUBMODULE_PAT }}   # if submodules are private
+      - uses: actions/checkout@v4
+        with:
+          repository: matteogazzadi/RancherFleetGraph
+          path: .fleet-graph
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --omit=dev || npm install --omit=dev
+        working-directory: .fleet-graph
+      - run: >
+          node .fleet-graph/bin/fleet-graph.js .
+          -o fleet-graph-out
+          --name "${{ github.event.repository.name }}"
+          --exclude ".fleet-graph/**"
+          --fail-on-unresolved --fail-on-cycles
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fleet-graph
+          path: fleet-graph-out/

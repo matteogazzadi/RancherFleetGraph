@@ -1,0 +1,8 @@
+defaultNamespace: monitoring
+helm:
+  chart: grafana
+  repo: https://charts.example.org
+  version: 1.x
+dependsOn:
+  - name: platform-gitops-modules-observability-prometheus
+  - name: platform-gitops-modules-observability-loki

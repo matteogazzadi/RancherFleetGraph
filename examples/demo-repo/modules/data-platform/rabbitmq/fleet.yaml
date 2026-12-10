@@ -1,0 +1,5 @@
+defaultNamespace: data
+helm:
+  chart: rabbitmq
+  repo: https://charts.example.org
+  version: 1.x

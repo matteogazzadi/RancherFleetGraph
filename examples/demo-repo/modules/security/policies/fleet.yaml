@@ -1,0 +1,3 @@
+defaultNamespace: kyverno
+dependsOn:
+  - name: platform-gitops-modules-security-kyverno

@@ -1,0 +1,6 @@
+defaultNamespace: apps
+dependsOn:
+  - name: does-not-exist
+  - selector:
+      matchLabels:
+        tier: gold

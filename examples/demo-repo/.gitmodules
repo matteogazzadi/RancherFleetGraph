@@ -1,0 +1,12 @@
+[submodule "data-platform"]
+	path = modules/data-platform
+	url = https://git.example.org/platform/data-platform.git
+[submodule "security"]
+	path = modules/security
+	url = https://git.example.org/platform/security.git
+[submodule "observability"]
+	path = modules/observability
+	url = https://git.example.org/platform/observability.git
+[submodule "legacy"]
+	path = modules/legacy
+	url = https://git.example.org/platform/legacy-stack.git

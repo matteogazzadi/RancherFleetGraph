@@ -1,0 +1,3 @@
+defaultNamespace: monitoring
+dependsOn:
+  - name: platform-gitops-modules-observability-prometheus

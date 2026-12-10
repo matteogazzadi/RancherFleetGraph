@@ -1,0 +1,9 @@
+defaultNamespace: ingress
+helm:
+  chart: ingress-nginx
+  repo: https://charts.example.org
+  version: 1.x
+labels:
+  tier: base
+dependsOn:
+  - name: platform-gitops-infra-cert-manager

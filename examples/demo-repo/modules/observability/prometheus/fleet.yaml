@@ -1,0 +1,7 @@
+defaultNamespace: monitoring
+helm:
+  chart: kube-prometheus-stack
+  repo: https://charts.example.org
+  version: 1.x
+dependsOn:
+  - name: platform-gitops-infra-metrics-server
