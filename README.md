@@ -24,6 +24,8 @@ node bin/fleet-graph.js https://github.com/org/repo.git -o out   # clones with s
 npm run demo                                           # sample repo in examples/demo-repo
 ```
 
+Run it with no argument from anywhere inside a git repo (or pass any path inside one): the repository root is found automatically.
+
 Then open `out/fleet-graph.html`. Make sure submodules are checked out first
 (`git submodule update --init --recursive`) — otherwise they show up as empty, dashed "NOT CHECKED OUT" perimeters.
 

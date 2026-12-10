@@ -5,6 +5,7 @@ const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { analyze, writeOutputs } = require('../src/index');
+const { git } = require('../src/scan');
 
 const HELP = `
 fleet-graph — Rancher Fleet bundle dependency graph (JSON + SVG + interactive HTML)
@@ -13,7 +14,8 @@ Usage:
   fleet-graph [path-or-git-url] [options]
 
 Arguments:
-  path-or-git-url        Repository checkout to scan (default: current directory).
+  path-or-git-url        Path inside a git repository (default: the current directory);
+                         the repository root is found automatically.
                          A git URL is cloned (shallow, with submodules) into a temp dir.
 
 Options:
@@ -71,6 +73,18 @@ function main() {
     args.push(root, tmp);
     execFileSync('git', args, { stdio: o.quiet ? 'ignore' : 'inherit' });
     root = tmp;
+  }
+
+  // Work on the git repository that contains the given path (default: the current directory).
+  const abs = path.resolve(root);
+  if (!fs.existsSync(abs) || !fs.statSync(abs).isDirectory()) { console.error(`error: not a directory: ${abs}`); return 64; }
+  const top = git(abs, ['rev-parse', '--show-toplevel']);
+  if (top) {
+    const topPath = path.resolve(top);
+    if (topPath !== abs) log(`Using repository root ${topPath} (resolved from ${abs})`);
+    root = topPath;
+  } else {
+    console.error(`warning: ${abs} is not inside a git repository - scanning it as a plain folder (submodules are read from .gitmodules if present)`);
   }
 
   try {
