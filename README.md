@@ -74,3 +74,7 @@ upstream (gold) / downstream (cyan) · click a perimeter tab to zoom to the subm
 Ready-to-copy pipelines: `ci/github-actions.example.yml` and `ci/azure-pipelines.example.yml`. Both check out with
 submodules, run `npx github:matteogazzadi/RancherFleetGraph` (option B above), publish the output as a build artifact and
 fail on unresolved dependencies / cycles. Private submodules need a token on the checkout step.
+
+## License
+
+[MIT](LICENSE)

@@ -18,6 +18,7 @@
   },
   "license": "MIT",
   "files": [
+    "LICENSE",
     "bin",
     "src"
   ],
