@@ -1,0 +1,5 @@
+defaultNamespace: data
+helm:
+  chart: postgresql
+  repo: https://charts.example.org
+  version: 1.x

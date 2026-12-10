@@ -1,0 +1,5 @@
+defaultNamespace: data
+helm:
+  chart: minio
+  repo: https://charts.example.org
+  version: 1.x

@@ -1,0 +1,7 @@
+defaultNamespace: infra
+helm:
+  chart: external-dns
+  repo: https://charts.example.org
+  version: 1.x
+labels:
+  tier: base

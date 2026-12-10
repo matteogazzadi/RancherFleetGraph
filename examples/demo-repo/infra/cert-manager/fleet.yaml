@@ -1,0 +1,7 @@
+defaultNamespace: cert-manager
+helm:
+  chart: cert-manager
+  repo: https://charts.example.org
+  version: 1.x
+labels:
+  tier: base

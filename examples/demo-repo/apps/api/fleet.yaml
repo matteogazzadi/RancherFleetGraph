@@ -1,0 +1,5 @@
+defaultNamespace: apps
+dependsOn:
+  - name: platform-gitops-modules-data-platform-postgres
+  - name: platform-gitops-modules-security-vault
+  - name: platform-gitops-modules-observability-prometheus

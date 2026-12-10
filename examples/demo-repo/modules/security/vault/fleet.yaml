@@ -1,0 +1,7 @@
+defaultNamespace: vault
+helm:
+  chart: vault
+  repo: https://charts.example.org
+  version: 1.x
+dependsOn:
+  - name: platform-gitops-infra-cert-manager

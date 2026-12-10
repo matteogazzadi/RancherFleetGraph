@@ -1,0 +1,33 @@
+# Azure DevOps pipeline: scan the repo (with submodules) and publish JSON + SVG + HTML
+trigger: [main]
+pool: { vmImage: ubuntu-latest }
+
+resources:
+  repositories:
+    - repository: fleetgraph
+      type: github
+      endpoint: github-connection       # GitHub service connection
+      name: matteogazzadi/RancherFleetGraph
+
+steps:
+  - checkout: self
+    submodules: recursive
+    persistCredentials: true
+  - checkout: fleetgraph
+  - task: NodeTool@0
+    inputs: { versionSpec: '22.x' }
+  - script: npm install --omit=dev
+    workingDirectory: $(Pipeline.Workspace)/s/RancherFleetGraph
+    displayName: Install fleet-graph
+  - script: >
+      node $(Pipeline.Workspace)/s/RancherFleetGraph/bin/fleet-graph.js
+      $(Pipeline.Workspace)/s/$(Build.Repository.Name)
+      -o $(Build.ArtifactStagingDirectory)/fleet-graph
+      --name "$(Build.Repository.Name)"
+      --fail-on-unresolved --fail-on-cycles
+    displayName: Build fleet graph
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs:
+      PathtoPublish: $(Build.ArtifactStagingDirectory)/fleet-graph
+      ArtifactName: fleet-graph

@@ -1,0 +1,3 @@
+defaultNamespace: vault
+dependsOn:
+  - name: platform-gitops-modules-security-vault

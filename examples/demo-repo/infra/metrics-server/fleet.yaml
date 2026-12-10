@@ -1,0 +1,5 @@
+defaultNamespace: kube-system
+helm:
+  chart: metrics-server
+  repo: https://charts.example.org
+  version: 1.x

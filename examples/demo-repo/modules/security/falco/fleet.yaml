@@ -1,0 +1,5 @@
+defaultNamespace: falco
+helm:
+  chart: falco
+  repo: https://charts.example.org
+  version: 1.x

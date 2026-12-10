@@ -1,0 +1,4 @@
+defaultNamespace: data
+dependsOn:
+  - name: platform-gitops-modules-data-platform-postgres
+  - name: platform-gitops-modules-data-platform-minio
