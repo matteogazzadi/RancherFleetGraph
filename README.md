@@ -13,21 +13,46 @@ Bundles that live in a **git submodule** are grouped inside a coloured perimeter
 (nested submodules get their own perimeter). Unresolvable dependencies appear as red ghost nodes in an `UNRESOLVED`
 perimeter; circular dependencies are flagged red.
 
-## Run it
+## Install
 
-Requires Node.js >= 18 and git (for the remote/SHA lookups; optional).
+The tool is **not published on npm**; it is installed straight from this GitHub repository. You need
+[Node.js >= 18](https://nodejs.org) and git. Pick one:
+
+**A. Install globally from GitHub (recommended)** — gives you a `fleet-graph` command anywhere:
 
 ```bash
-npm install
-node bin/fleet-graph.js path\to\checkout -o out        # Windows / Linux / macOS
-node bin/fleet-graph.js https://github.com/org/repo.git -o out   # clones with submodules
-npm run demo                                           # sample repo in examples/demo-repo
+npm install -g github:matteogazzadi/RancherFleetGraph
+fleet-graph --help
 ```
 
-Run it with no argument from anywhere inside a git repo (or pass any path inside one): the repository root is found automatically.
+**B. Run without installing** (downloads and runs it on the fly, handy in pipelines):
 
-Then open `out/fleet-graph.html`. Make sure submodules are checked out first
-(`git submodule update --init --recursive`) — otherwise they show up as empty, dashed "NOT CHECKED OUT" perimeters.
+```bash
+npx github:matteogazzadi/RancherFleetGraph . -o fleet-graph-out
+```
+
+**C. Clone and run from source** (if you want to modify it):
+
+```bash
+git clone https://github.com/matteogazzadi/RancherFleetGraph.git
+cd RancherFleetGraph && npm install
+node bin/fleet-graph.js <repo-path> -o out
+```
+
+## Use
+
+```bash
+cd C:\path\to\your-gitops-repo
+git submodule update --init --recursive      # so submodule bundles are scanned
+fleet-graph -o fleet-graph-out               # scans the repo you are in
+fleet-graph D:\repos\other-repo -o out       # or any path inside a git repo
+fleet-graph https://github.com/org/repo.git  # or a remote URL (cloned with submodules)
+```
+
+(With option C replace `fleet-graph` by `node <clone-dir>/bin/fleet-graph.js`; try it first with `npm run demo`.)
+The repository root is found automatically from the current folder or the given path.
+
+Then open `fleet-graph.html` from the output folder in any browser. Submodules that are not checked out show up as empty, dashed "NOT CHECKED OUT" perimeters.
 
 Options: `-o/--out`, `-f/--formats json,svg,html`, `-n/--name`, `--gitrepo-name`, `-x/--exclude <glob>`,
 `--fail-on-unresolved` (exit 2), `--fail-on-cycles` (exit 3), `-q`.  See `--help`.

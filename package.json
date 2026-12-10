@@ -2,13 +2,27 @@
   "name": "fleet-graph",
   "version": "1.0.0",
   "description": "Scan a Git repository (and its submodules) for Rancher Fleet fleet.yaml files and render the bundle dependency graph as JSON, SVG and an interactive LCARS-style web page.",
-  "bin": { "fleet-graph": "bin/fleet-graph.js" },
+  "bin": {
+    "fleet-graph": "bin/fleet-graph.js"
+  },
   "main": "src/index.js",
   "scripts": {
     "demo": "node bin/fleet-graph.js examples/demo-repo -o out/demo --name platform-gitops",
     "test": "node test/run.js"
   },
-  "engines": { "node": ">=18" },
-  "dependencies": { "yaml": "^2.6.0" },
-  "license": "MIT"
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  },
+  "license": "MIT",
+  "files": [
+    "bin",
+    "src"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matteogazzadi/RancherFleetGraph.git"
+  }
 }
